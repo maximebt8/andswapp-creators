@@ -1,7 +1,7 @@
 // La file des mails : « Envoie » fait partir un mail retenu (c'est le seul chemin vers une créatrice),
 // « Jette » l'abandonne, « Corrige » change le texte avant envoi.
 export default defineEventHandler(async (event) => {
-  const env = requireAdmin(event)
+  const env = await requireAdmin(event)
   const body = await readJson(event)
   const id = int(body.id)
   const action = String(body.action ?? '')

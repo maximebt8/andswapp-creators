@@ -22,7 +22,7 @@ Nuxt 4, Vue 3, Tailwind 4, daisyUI, Nitro en `cloudflare-pages`. Le design syste
 
 - Prod : https://creators.andswapp.com (Cloudflare Pages, projet `andswapp-creators`)
 - Données : D1 `andswapp-creators` (schéma dans `schema.sql`), fichiers dans R2 `andswapp-creators-media`
-- Secrets de prod (Cloudflare Pages, Settings, Variables) : `ADMIN_KEY` (clé du tableau de bord et des liens perso), `BREVO_API_KEY`, `MAX_EMAIL`, `SITE_URL`
+- Secrets de prod (Cloudflare Pages, Settings, Variables) : `ADMIN_PASSWORD` (mot de passe du tableau de bord, rangé par max dans son gestionnaire, jamais écrit ailleurs), `ADMIN_KEY` (signe les sessions et les liens perso ; en-tête `x-admin-key` pour les scripts), `BREVO_API_KEY`, `MAX_EMAIL`, `SITE_URL`
 
 ## Lancer en local
 
@@ -34,7 +34,7 @@ npm run db:local
 npm run dev:cf
 ```
 
-Le site tourne sur http://localhost:4705 avec une base D1 et un bucket R2 locaux, vides au départ. Tableau de bord : http://localhost:4705/admin?k=<ADMIN_KEY>. Sans clé Brevo, les mails « envoyés » s'écrivent dans la console du serveur.
+Le site tourne sur http://localhost:4705 avec une base D1 et un bucket R2 locaux, vides au départ. Tableau de bord : http://localhost:4705/admin/login, avec le `ADMIN_PASSWORD` du `.dev.vars` (session de 30 jours, 10 essais ratés en 15 minutes bloquent un quart d'heure). Sans clé Brevo, les mails « envoyés » s'écrivent dans la console du serveur.
 
 ## Déployer
 

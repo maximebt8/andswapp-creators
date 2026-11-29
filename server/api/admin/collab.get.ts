@@ -2,7 +2,7 @@ import { payout } from '../../../shared/utils/collab'
 
 // Une collab en détail : la fiche créatrice (avec ses coordonnées de virement), les mails liés.
 export default defineEventHandler(async (event) => {
-  const env = requireAdmin(event)
+  const env = await requireAdmin(event)
   const id = int(getQuery(event).id)
   const collab = await env.DB.prepare('SELECT * FROM collabs WHERE id = ?1').bind(id).first<CollabRow>()
   if (!collab) throw createError({ statusCode: 404, statusMessage: 'no such collab' })

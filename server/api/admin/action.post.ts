@@ -3,7 +3,7 @@ import { money, payout } from '../../../shared/utils/collab'
 // Les gestes de max sur une collab : retour sur le brouillon, validation, compteurs, payée, refusée. Chaque geste qui
 // concerne la créatrice écrit un mail dans la file ; rien ne part sans le clic « Envoie ».
 export default defineEventHandler(async (event) => {
-  const env = requireAdmin(event)
+  const env = await requireAdmin(event)
   const body = await readJson(event)
   const collab = await env.DB.prepare('SELECT * FROM collabs WHERE id = ?1').bind(int(body.id)).first<CollabRow>()
   if (!collab) throw createError({ statusCode: 404, statusMessage: 'no such collab' })
