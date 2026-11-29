@@ -2,7 +2,7 @@ import { money } from '../../../shared/utils/collab'
 
 // Créer ou corriger une collab (l'offre, le brief, les montants). À la création, le mail « ton offre » va dans la file.
 export default defineEventHandler(async (event) => {
-  const env = requireAdmin(event)
+  const env = await requireAdmin(event)
   const body = await readJson(event)
   const id = int(body.id)
   const creatorId = int(body.creator_id)

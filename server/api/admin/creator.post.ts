@@ -1,6 +1,6 @@
 // Créer ou corriger une fiche créatrice. À la création, le mail d'invitation (avec son lien perso) va dans la file.
 export default defineEventHandler(async (event) => {
-  const env = requireAdmin(event)
+  const env = await requireAdmin(event)
   const body = await readJson(event)
   const id = int(body.id)
   const fields = {

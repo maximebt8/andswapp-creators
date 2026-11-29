@@ -3,7 +3,7 @@ export default defineEventHandler(async (event) => {
   const { env } = cloudflare(event)
   const key = String(getQuery(event).key ?? '')
   if (!key.startsWith('c/')) throw createError({ statusCode: 400, statusMessage: 'bad key' })
-  if (!hasAdminKey(event)) {
+  if (!(await hasAdminKey(event))) {
     const me = await requireCreator(event)
     if (!key.startsWith(`c/${me.id}/`)) throw createError({ statusCode: 403, statusMessage: 'forbidden' })
   }

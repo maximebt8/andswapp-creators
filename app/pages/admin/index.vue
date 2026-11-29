@@ -1,12 +1,15 @@
 <script setup>
 // Le tableau de bord &Swapp : ce qui attend un geste, la file des mails, les créatrices, les collabs, les totaux.
-// Clé dans l'adresse une fois (/admin?k=), puis cookie.
+// Accès par mot de passe (/admin/login), puis une session dans un cookie.
 import { money, STATUSES } from '~~/shared/utils/collab'
 
 useHead({ title: 'Créateurs · tableau de bord' })
-// La première visite porte la clé dans l'adresse (?k=) : on la passe à l'API, le cookie prend le relais ensuite.
-const route = useRoute()
-const { data, error, refresh } = await useFetch('/api/admin/overview', { key: 'overview', query: { k: route.query.k } })
+const { data, error, refresh } = await useFetch('/api/admin/overview', { key: 'overview' })
+if (error.value?.statusCode === 403) await navigateTo('/admin/login', { replace: true })
+const logout = async () => {
+  await $fetch('/api/admin/logout', { method: 'POST' })
+  await navigateTo('/admin/login', { replace: true })
+}
 const busy = ref('')
 const msg = ref('')
 const run = async (key, fn) => {
@@ -66,10 +69,12 @@ const day = (iso) => (iso ? new Date(iso).toLocaleDateString('fr-FR', { day: 'nu
 
 <template>
   <div class="min-h-dvh bg-base-200">
-    <SwappHeader subtitle="Créateurs · tableau de bord" to="/admin" />
+    <SwappHeader subtitle="Créateurs · tableau de bord" to="/admin">
+      <button v-if="!error" class="ml-auto text-[13px] text-green-dark underline" @click="logout">Déconnexion</button>
+    </SwappHeader>
     <main v-if="error" class="mx-auto max-w-3xl px-5 py-10">
-      <h1 class="text-xl font-bold text-green-dark">Il faut la clé</h1>
-      <p class="mt-2 text-[15px] text-gray-600">Ouvre /admin?k=… avec la clé du tableau de bord. Elle reste ensuite dans un cookie.</p>
+      <h1 class="text-xl font-bold text-green-dark">Il faut te connecter</h1>
+      <p class="mt-2 text-[15px] text-gray-600"><NuxtLink to="/admin/login" class="text-green-dark underline">Entre ton mot de passe</NuxtLink> pour ouvrir le tableau de bord.</p>
     </main>
     <main v-else class="mx-auto max-w-5xl space-y-6 px-5 pb-20 md:px-8">
       <p v-if="msg" class="rounded-xl bg-orange-50 px-4 py-2 text-[14px] text-orange-900">{{ msg }}</p>

@@ -5,7 +5,8 @@ import { money } from '~~/shared/utils/collab'
 
 const route = useRoute()
 const id = computed(() => Number(route.params.id))
-const { data, error, refresh } = await useFetch('/api/admin/collab', { query: { id, k: route.query.k }, key: () => `collab-${id.value}` })
+const { data, error, refresh } = await useFetch('/api/admin/collab', { query: { id }, key: () => `collab-${id.value}` })
+if (error.value?.statusCode === 403) await navigateTo(`/admin/login?next=/admin/collab/${id.value}`, { replace: true })
 const c = computed(() => data.value?.collab)
 const k = computed(() => data.value?.creator)
 useHead({ title: () => (c.value ? `${k.value?.name} · ${c.value.title}` : 'Collab') })
@@ -53,7 +54,7 @@ const isVideo = (key) => /\.(mp4|mov|webm|m4v)$/i.test(key ?? '')
     <SwappHeader subtitle="Créateurs · tableau de bord" to="/admin">
       <NuxtLink to="/admin" class="ml-auto text-[13px] text-green-dark underline">Retour</NuxtLink>
     </SwappHeader>
-    <main v-if="error || !c" class="mx-auto max-w-3xl px-5 py-10 text-[15px] text-gray-600">Collab introuvable, ou il faut la clé (/admin?k=…).</main>
+    <main v-if="error || !c" class="mx-auto max-w-3xl px-5 py-10 text-[15px] text-gray-600">Collab introuvable, ou il faut te connecter (/admin/login).</main>
     <main v-else class="mx-auto grid max-w-5xl gap-6 px-5 pb-20 md:grid-cols-3 md:px-8">
       <p v-if="msg" class="rounded-xl bg-orange-50 px-4 py-2 text-[14px] text-orange-900 md:col-span-3">{{ msg }}</p>
 

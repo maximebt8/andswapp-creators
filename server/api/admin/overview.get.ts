@@ -2,7 +2,7 @@ import { payout } from '../../../shared/utils/collab'
 
 // Le tableau de bord : toutes les créatrices, toutes les collabs avec ce qu'elles valent, les mails en attente.
 export default defineEventHandler(async (event) => {
-  const env = requireAdmin(event)
+  const env = await requireAdmin(event)
   const [creators, collabs, outbox] = await Promise.all([
     env.DB.prepare('SELECT id, name, handle, email, city, lang, code, status, invoice_mode, notes, created_at, last_seen, payout_name, (payout_details IS NOT NULL) AS has_payout, link_token FROM creators ORDER BY id DESC').all<any>(),
     env.DB.prepare('SELECT * FROM collabs ORDER BY id DESC').all<CollabRow>(),
